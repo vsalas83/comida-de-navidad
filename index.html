@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B2B26" />
+  <title>Comida de Navidad 2026 · CEIP La Paz 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Nieve ambiental sutil de fondo -->
+  <canvas id="bg-snow" aria-hidden="true"></canvas>
+
+  <!-- Guirnalda superior de luces navideñas -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span>
+  </div>
+
+  <!-- Cabecera principal -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎄</span>
+        <div>
+          <h1 id="header-event-title">Comida de Navidad 2026</h1>
+          <p id="header-school-name">CEIP La Paz</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <button type="button" id="btn-music-toggle" class="music-btn" title="Escuchar el villancico del CEIP La Paz" aria-pressed="false">
+          <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="music-btn-label">🎵 Villancico</span>
+        </button>
+        <span id="sync-status-pill" class="status-pill" title="Estado de sincronización">
+          <span class="dot"></span>
+          <span id="sync-status-text">Conectando...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal de vistas -->
+  <main class="app-main">
+
+    <!-- ==================== VISTA 1: MISIÓN DE CICLO ==================== -->
+    <section id="view-mission" class="view active" aria-label="Misión de Ciclo">
+      <!-- Paso 1: Elegir ciclo -->
+      <div id="mission-step-select" class="mission-step">
+        <div class="hero-card">
+          <div class="hero-ribbon">🎅 MISIÓN SECRETA DEL CLAUSTRO</div>
+          <h2>¡Ho, ho, ho!<br/>¿De qué ciclo o grupo eres?</h2>
+          <p id="welcome-subtitle">Elige tu ciclo, cumple la misión secreta con tus compis y sube tu foto al Muro Navideño.</p>
+        </div>
+
+        <div class="section-label">
+          <span>👇 Toca tu grupo para recibir tu misión</span>
+        </div>
+        <div id="cycle-selector-grid" class="cycle-grid"></div>
+
+        <div class="quick-selfie-banner">
+          <div>
+            <strong>¿Te apetece un selfie navideño?</strong>
+            <p>Ponte gorro de Papá Noel, cuernos de reno o gafas VIP en directo.</p>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" data-goto="selfie">🤳 Ir a Selfies</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: Sobre cerrado -> Tarjeta de Misión -->
+      <div id="mission-step-reveal" class="mission-step hidden">
+        <button type="button" class="back-link" id="btn-back-to-cycles">← Cambiar de ciclo</button>
+
+        <!-- Sobre sellado antes de abrir -->
+        <div id="mission-envelope-card" class="envelope-card">
+          <div id="envelope-cycle-pill" class="cycle-pill-lg"></div>
+          <div class="envelope-visual" id="btn-open-envelope" role="button" tabindex="0" aria-label="Abrir sobre secreto">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">🎄</div>
+            <p class="envelope-cta">Toca el sello para abrir<br/>vuestra misión secreta</p>
+          </div>
+          <p class="envelope-hint">¡Prometed no reíros antes de leerla!</p>
+        </div>
+
+        <!-- Tarjeta de misión ya abierta -->
+        <div id="mission-ticket-card" class="mission-ticket hidden">
+          <div class="ticket-header">
+            <span class="ticket-stamp">EXPEDIENTE NAVIDEÑO</span>
+            <div id="ticket-cycle-badge" class="cycle-pill-lg"></div>
+          </div>
+
+          <div class="ticket-main-objective">
+            <span class="objective-kicker">OBJETIVO PRINCIPAL</span>
+            <h3>¡Busca a tus compañeros de <span id="ticket-cycle-name">tu ciclo</span> y haceos una foto todos juntos!</h3>
+          </div>
+
+          <div class="ticket-twist-box">
+            <div class="twist-header">
+              <span>🎭 RETO GRACIOSO OBLIGATORIO</span>
+              <button type="button" class="btn-ghost-mini" id="btn-reroll-mission">🎲 Otro reto</button>
+            </div>
+            <h4 id="ticket-mission-title">Operación Timbre del Viernes</h4>
+            <p id="ticket-mission-text">Poned todos cara de viernes a las 14:00...</p>
+          </div>
+
+          <div class="ticket-actions">
+            <button type="button" class="btn btn-crimson btn-lg" id="btn-mission-open-cam">
+              📸 Hacer foto ahora
+            </button>
+            <label class="btn btn-outline btn-lg file-btn">
+              🖼️ Subir foto de la galería
+              <input type="file" id="mission-file-input" accept="image/*" hidden />
+            </label>
+          </div>
+          <p class="ticket-tip">💡 Consejo: si sois muchos, puedes usar el temporizador de 5 segundos en la cámara o subir una foto que acabéis de hacer con el móvil.</p>
+        </div>
+      </div>
+
+      <!-- Paso 2B: Cámara rápida para foto de misión -->
+      <div id="mission-step-camera" class="mission-step hidden">
+        <div class="cam-topbar">
+          <button type="button" class="back-link" id="btn-mission-cam-back">← Volver a la misión</button>
+          <div class="cam-mini-controls">
+            <button type="button" class="icon-pill" id="btn-mission-flip" title="Cambiar cámara">🔄</button>
+            <button type="button" class="icon-pill" id="btn-mission-timer" title="Temporizador">⏱️ <span id="mission-timer-label">3s</span></button>
+          </div>
+        </div>
+
+        <div class="camera-stage mission-cam-stage">
+          <video id="mission-video" autoplay playsinline muted></video>
+          <div class="mission-cam-overlay-badge" id="mission-cam-badge">🎯 Foto de ciclo</div>
+          <div id="mission-countdown" class="countdown-overlay hidden">3</div>
+          <div id="mission-flash" class="flash-overlay"></div>
+          <div id="mission-cam-error" class="cam-fallback hidden">
+            <p>📷 No hemos podido abrir la cámara en este dispositivo.</p>
+            <label class="btn btn-gold file-btn">
+              🖼️ Elegir foto desde tu galería
+              <input type="file" id="mission-file-fallback" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="shutter-row">
+          <button type="button" class="shutter-btn" id="btn-mission-snap" aria-label="Hacer foto">
+            <span class="shutter-inner"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 3: Preview Polaroid de Misión Cumplida -->
+      <div id="mission-step-preview" class="mission-step hidden">
+        <div class="celebration-banner">
+          <span>🎉</span>
+          <div>
+            <strong>¡Fotón de misión conseguido!</strong>
+            <p>Añade una frase graciosa y súbela al Muro Navideño del cole.</p>
+          </div>
+        </div>
+
+        <div class="preview-frame-wrap">
+          <img id="mission-preview-img" alt="Vista previa de la foto de misión" />
+        </div>
+
+        <div class="form-card">
+          <label class="field">
+            <span>💬 Frase o nombres del grupo (opcional)</span>
+            <input type="text" id="mission-caption-input" maxlength="120" placeholder="Ej: ¡El mejor ciclo del cole os desea Feliz Navidad!" />
+          </label>
+        </div>
+
+        <div class="preview-actions-grid">
+          <button type="button" class="btn btn-crimson btn-lg span-2" id="btn-mission-publish">
+            🎄 Publicar en el Muro Navideño
+          </button>
+          <button type="button" class="btn btn-gold" id="btn-mission-download">📥 Descargar</button>
+          <button type="button" class="btn btn-emerald" id="btn-mission-share">📤 Compartir</button>
+          <button type="button" class="btn btn-outline span-2" id="btn-mission-retake">🔄 Repetir foto</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: FOTOMATÓN SELFIE ==================== -->
+    <section id="view-selfie" class="view" aria-label="Selfie con Filtros Navideños">
+      <div class="selfie-header-bar">
+        <div>
+          <h2>🤳 Fotomatón Navideño</h2>
+          <p>Elige tu filtro facial en directo y guarda tu selfie</p>
+        </div>
+        <span id="ai-status-badge" class="ai-badge">⏳ Cargando IA...</span>
+      </div>
+
+      <!-- Escenario del Fotomatón -->
+      <div class="camera-stage selfie-stage" id="selfie-stage">
+        <video id="selfie-video" autoplay playsinline muted class="hidden-video"></video>
+        <canvas id="selfie-canvas"></canvas>
+
+        <!-- Barra superior flotante sobre la cámara -->
+        <div class="stage-floating-tools">
+          <button type="button" class="icon-pill" id="btn-selfie-flip" title="Girar cámara">🔄</button>
+          <button type="button" class="icon-pill" id="btn-selfie-timer" title="Temporizador">⏱️ <span id="selfie-timer-label">0s</span></button>
+          <button type="button" class="icon-pill active" id="btn-selfie-snow" title="Activar o desactivar nieve">❄️</button>
+          <button type="button" class="icon-pill" id="btn-selfie-manual" title="Ajuste manual del filtro">✋</button>
+          <label class="icon-pill file-btn" title="Aplicar filtro a una foto de tu galería">
+            🖼️
+            <input type="file" id="selfie-upload-input" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <!-- Aviso si está usando foto estática en lugar de cámara -->
+        <div id="selfie-static-bar" class="static-photo-bar hidden">
+          <span>🖼️ Editando foto cargada</span>
+          <button type="button" class="btn-ghost-mini" id="btn-selfie-back-live">Volver a cámara</button>
+        </div>
+
+        <!-- Overlay cuando no hay cámara disponible -->
+        <div id="selfie-no-cam" class="cam-fallback hidden">
+          <div class="fallback-emoji">🎅📸</div>
+          <h3>Activa la cámara o prueba con una foto</h3>
+          <p id="selfie-no-cam-msg">Para los filtros en vivo necesitamos permiso de cámara (o puedes subir cualquier selfie desde tu dispositivo).</p>
+          <div class="fallback-btns">
+            <button type="button" class="btn btn-crimson" id="btn-selfie-retry-cam">📷 Activar cámara</button>
+            <label class="btn btn-gold file-btn">
+              🖼️ Subir selfie
+              <input type="file" id="selfie-upload-fallback" accept="image/*" hidden />
+            </label>
+            <button type="button" class="btn btn-outline" id="btn-selfie-demo">✨ Probar con retrato demo</button>
+          </div>
+        </div>
+
+        <!-- Controles modo manual (arrastrar y tamaño) -->
+        <div id="selfie-manual-panel" class="manual-controls hidden">
+          <span>✋ Arrastra sobre la imagen para mover el filtro</span>
+          <label class="scale-slider">
+            <span>Tamaño</span>
+            <input type="range" id="selfie-manual-scale" min="0.5" max="1.9" step="0.05" value="1" />
+          </label>
+        </div>
+
+        <div id="selfie-countdown" class="countdown-overlay hidden">3</div>
+        <div id="selfie-flash" class="flash-overlay"></div>
+      </div>
+
+      <!-- Botón de disparo -->
+      <div class="shutter-row selfie-shutter-row">
+        <button type="button" class="shutter-btn" id="btn-selfie-snap" aria-label="Hacer selfie">
+          <span class="shutter-inner"></span>
+        </button>
+      </div>
+
+      <!-- Selector de filtros, marcos y ambiente -->
+      <div class="filter-dock">
+        <div class="dock-tabs" role="tablist">
+          <button type="button" class="dock-tab active" data-dock="face">🎅 Filtros Faciales</button>
+          <button type="button" class="dock-tab" data-dock="frame">🖼️ Marcos</button>
+          <button type="button" class="dock-tab" data-dock="mood">🎨 Ambiente</button>
+        </div>
+
+        <div id="dock-panel-face" class="filter-strip"></div>
+        <div id="dock-panel-frame" class="filter-strip hidden"></div>
+        <div id="dock-panel-mood" class="filter-strip hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 3: MURO NAVIDEÑO EN DIRECTO ==================== -->
+    <section id="view-wall" class="view" aria-label="Muro Navideño Compartido">
+      <div class="wall-top-card">
+        <div class="wall-top-row">
+          <div>
+            <h2>🖼️ Muro Navideño</h2>
+            <p id="wall-subtitle">Las mejores fotos de la comida en directo</p>
+          </div>
+          <div class="wall-top-actions">
+            <button type="button" class="btn btn-gold btn-sm" id="btn-open-projector" title="Abrir modo presentación para TV o proyector">
+              📺 Proyector
+            </button>
+            <button type="button" class="icon-pill" id="btn-wall-refresh" title="Actualizar muro">🔄</button>
+          </div>
+        </div>
+
+        <!-- Termómetro de misiones por ciclo -->
+        <div class="thermometer-box">
+          <div class="thermo-head">
+            <span>🏆 Reto de Ciclos Completados</span>
+            <strong id="thermo-counter">0 / 6</strong>
+          </div>
+          <div class="thermo-track">
+            <div id="thermo-fill" class="thermo-fill" style="width: 0%"></div>
+          </div>
+          <div id="thermo-badges" class="thermo-badges"></div>
+        </div>
+      </div>
+
+      <!-- Filtros del muro -->
+      <div id="wall-filter-chips" class="chip-row"></div>
+
+      <!-- Galería de fotos -->
+      <div id="wall-grid" class="wall-grid"></div>
+
+      <div id="wall-empty" class="empty-state hidden">
+        <div class="empty-emoji">🎄📸</div>
+        <h3>¡El Muro está esperando la primera foto!</h3>
+        <p>Completa la misión con tu ciclo o hazte un selfie navideño para inaugurar el muro del cole.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-crimson" data-goto="mission">🎯 Ir a mi Misión</button>
+          <button type="button" class="btn btn-gold" data-goto="selfie">🤳 Hacer un Selfie</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 4: PANEL DE ORGANIZADOR ==================== -->
+    <section id="view-admin" class="view" aria-label="Panel de Organizador">
+      <!-- Pantalla de PIN -->
+      <div id="admin-lock-screen" class="admin-lock-card">
+        <div class="lock-icon">🔐</div>
+        <h2>Panel de Organizador</h2>
+        <p>Personaliza los ciclos del colegio, añade misiones con bromas internas, comparte el enlace en el grupo y gestiona el muro.</p>
+        <form id="admin-pin-form" class="pin-form">
+          <input type="password" inputmode="numeric" id="admin-pin-input" placeholder="Introduce el PIN" maxlength="10" autocomplete="off" />
+          <button type="submit" class="btn btn-crimson">Entrar</button>
+        </form>
+        <p class="pin-hint">💡 PIN inicial por defecto: <strong>2026</strong> (puedes cambiarlo dentro).</p>
+        <p id="admin-pin-error" class="error-text hidden">PIN incorrecto. Inténtalo de nuevo.</p>
+      </div>
+
+      <!-- Contenido desbloqueado del panel -->
+      <div id="admin-panel-content" class="admin-sections hidden">
+        <div class="admin-head-bar">
+          <div>
+            <h2>⚙️ Panel de Organizador</h2>
+            <p>Los cambios se guardan y se reflejan en todos los móviles</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-admin-lock">🔒 Salir</button>
+        </div>
+
+        <!-- 1. Enlace para compartir en el grupo del cole -->
+        <article class="admin-card">
+          <div class="card-title-row">
+            <h3>🔗 Enlace para el Grupo del Cole</h3>
+            <span class="tag-gold">Acceso directo</span>
+          </div>
+          <p class="card-desc">Comparte este enlace directamente en el grupo de WhatsApp del claustro. Al abrirlo, cada compi elige su ciclo y recibe una misión graciosa aleatoria.</p>
+
+          <label class="field">
+            <span>Dirección web (URL) de la aplicación</span>
+            <input type="url" id="admin-share-url" placeholder="https://tu-web-navidad.vercel.app" />
+          </label>
+          <p class="field-help">Cuando publiques la web en internet, pega aquí la dirección pública (HTTPS) para copiarla o enviarla directamente al grupo.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-emerald" id="btn-share-whatsapp">💬 Enviar por WhatsApp</button>
+            <button type="button" class="btn btn-gold" id="btn-copy-url">📋 Copiar enlace</button>
+          </div>
+        </article>
+
+        <!-- 2. Datos generales del colegio -->
+        <article class="admin-card">
+          <h3>🏫 Datos del Colegio y Evento</h3>
+          <div class="form-grid-2">
+            <label class="field">
+              <span>Nombre del colegio</span>
+              <input type="text" id="cfg-school-name" maxlength="60" />
+            </label>
+            <label class="field">
+              <span>Título de la comida</span>
+              <input type="text" id="cfg-event-title" maxlength="60" />
+            </label>
+            <label class="field span-2">
+              <span>Mensaje de bienvenida</span>
+              <input type="text" id="cfg-welcome-subtitle" maxlength="160" />
+            </label>
+            <label class="field">
+              <span>PIN del panel organizador</span>
+              <input type="text" id="cfg-admin-pin" maxlength="10" />
+            </label>
+          </div>
+          <div class="btn-row mt-12">
+            <button type="button" class="btn btn-crimson" id="btn-save-general">💾 Guardar datos</button>
+          </div>
+        </article>
+
+        <!-- 3. Ciclos / Grupos personalizables -->
+        <article class="admin-card">
+          <div class="card-title-row">
+            <h3>👥 Ciclos y Grupos del Cole</h3>
+          </div>
+          <p class="card-desc">Escribe exactamente los ciclos, etapas o equipos que asisten a vuestra comida. También puedes cargar una plantilla rápida:</p>
+          <div class="preset-row">
+            <button type="button" class="btn btn-outline btn-sm" data-preset="infantil_primaria">Infantil y Primaria</button>
+            <button type="button" class="btn btn-outline btn-sm" data-preset="colegio_completo">Colegio Completo</button>
+            <button type="button" class="btn btn-outline btn-sm" data-preset="instituto_fp">Instituto / FP</button>
+          </div>
+
+          <div id="admin-cycles-list" class="editable-list"></div>
+
+          <form id="form-add-cycle" class="add-inline-card">
+            <h4>➕ Añadir nuevo grupo o ciclo</h4>
+            <div class="add-cycle-row">
+              <input type="text" id="new-cycle-name" placeholder="Ej: 1.º Ciclo Primaria, Comedor, Orientación..." maxlength="45" required />
+              <select id="new-cycle-emoji" aria-label="Emoji"></select>
+              <select id="new-cycle-color" aria-label="Color"></select>
+              <button type="submit" class="btn btn-emerald">Añadir</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- 4. Misiones graciosas personalizables -->
+        <article class="admin-card">
+          <h3>🎭 Misiones Graciosas Aleatorias</h3>
+          <p class="card-desc">Añade bromas internas del claustro (la fotocopiadora, el timbre, el café, las guardias...) para que salgan aleatoriamente al abrir el enlace.</p>
+
+          <form id="form-add-mission" class="add-inline-card">
+            <h4>➕ Nueva misión divertida</h4>
+            <div class="form-grid-2">
+              <input type="text" id="new-mission-title" placeholder="Título gracioso (ej: Operación Fotocopiadora)" maxlength="60" required />
+              <input type="text" id="new-mission-text" placeholder="Descripción del reto para la foto de grupo..." maxlength="200" required />
+            </div>
+            <div class="btn-row mt-8">
+              <button type="submit" class="btn btn-emerald btn-sm">Añadir misión</button>
+            </div>
+          </form>
+
+          <div id="admin-missions-list" class="editable-list mt-12"></div>
+        </article>
+
+        <!-- 5. Sincronización del Muro en Directo + Moderación -->
+        <article class="admin-card">
+          <h3>☁️ Muro Compartido en Directo y Moderación</h3>
+          <div class="mode-info-box">
+            <strong>Modo actual:</strong> <span id="admin-storage-mode">—</span>
+          </div>
+
+          <details class="cloud-details">
+            <summary>🌐 Conectar Supabase gratis (para publicar como web estática en Netlify/Vercel)</summary>
+            <p class="card-desc mt-8">Si publicas la carpeta <code>public/</code> en Netlify, Vercel o GitHub Pages, puedes conectar un proyecto gratuito de <strong>Supabase</strong> para que todos los móviles compartan el Muro en directo:</p>
+            <div class="form-grid-2 mt-8">
+              <label class="field">
+                <span>Supabase Project URL</span>
+                <input type="url" id="cfg-sb-url" placeholder="https://xxxx.supabase.co" />
+              </label>
+              <label class="field">
+                <span>Supabase Anon Public Key</span>
+                <input type="text" id="cfg-sb-key" placeholder="eyJhbGciOi..." />
+              </label>
+            </div>
+            <div class="btn-row mt-8">
+              <button type="button" class="btn btn-gold btn-sm" id="btn-save-supabase">🔌 Conectar y guardar</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-sql">📋 Copiar SQL de tablas</button>
+            </div>
+          </details>
+
+          <div class="moderation-block">
+            <div class="card-title-row">
+              <h4>🧹 Moderación del Muro (<span id="admin-photo-count">0</span> fotos)</h4>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btn-clear-all-photos">🗑️ Vaciar todas las fotos</button>
+            </div>
+            <div id="admin-photos-list" class="admin-photos-strip"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegación inferior fija (estilo app móvil) -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button type="button" class="nav-btn active" data-view="mission">
+      <span class="nav-ico">🎯</span>
+      <span class="nav-lbl">Misión</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="selfie">
+      <span class="nav-ico">🤳</span>
+      <span class="nav-lbl">Selfie</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="wall">
+      <span class="nav-ico">🖼️</span>
+      <span class="nav-lbl">Muro</span>
+      <span id="nav-wall-badge" class="nav-badge hidden">0</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="admin">
+      <span class="nav-ico">⚙️</span>
+      <span class="nav-lbl">Panel</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: PREVIEW SELFIE ==================== -->
+  <div id="modal-selfie-preview" class="modal hidden" role="dialog" aria-modal="true" aria-label="Tu Selfie Navideño">
+    <div class="modal-backdrop" data-close-modal="modal-selfie-preview"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>✨ ¡Menudo selfiazo navideño!</h3>
+        <button type="button" class="close-btn" data-close-modal="modal-selfie-preview" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="selfie-result-wrap">
+          <img id="selfie-result-img" alt="Selfie con filtro navideño" />
+        </div>
+        <div class="form-grid-2 mt-12">
+          <label class="field">
+            <span>Tu ciclo / grupo</span>
+            <select id="selfie-cycle-select"></select>
+          </label>
+          <label class="field">
+            <span>Tu nombre o frase</span>
+            <input type="text" id="selfie-caption-input" maxlength="100" placeholder="Ej: ¡Feliz Navidad! 🥂" />
+          </label>
+        </div>
+        <div class="preview-actions-grid mt-12">
+          <button type="button" class="btn btn-crimson btn-lg span-2" id="btn-selfie-publish">🎄 Subir al Muro Navideño</button>
+          <button type="button" class="btn btn-gold" id="btn-selfie-download">📥 Descargar</button>
+          <button type="button" class="btn btn-emerald" id="btn-selfie-share">📤 Compartir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LIGHTBOX DE FOTO DEL MURO ==================== -->
+  <div id="modal-lightbox" class="modal hidden" role="dialog" aria-modal="true" aria-label="Detalle de foto">
+    <div class="modal-backdrop" data-close-modal="modal-lightbox"></div>
+    <div class="modal-sheet lightbox-sheet">
+      <div class="modal-head">
+        <div id="lightbox-meta-title" class="lightbox-title"></div>
+        <button type="button" class="close-btn" data-close-modal="modal-lightbox" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="lightbox-img" class="lightbox-img" alt="Foto ampliada" />
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="btn-row mt-12">
+          <button type="button" class="btn btn-gold" id="btn-lightbox-download">📥 Descargar</button>
+          <button type="button" class="btn btn-emerald" id="btn-lightbox-share">📤 Compartir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODO PROYECTOR / PANTALLA GIGANTE ==================== -->
+  <div id="projector-overlay" class="projector hidden" role="dialog" aria-modal="true" aria-label="Modo Pantalla Gigante">
+    <div class="projector-top">
+      <div>
+        <h2 id="proj-event-title">Comida de Navidad 2026</h2>
+        <p id="proj-school-name">CEIP La Paz · Muro en Directo</p>
+      </div>
+      <div class="projector-controls">
+        <span id="proj-counter" class="proj-pill">1 / 1</span>
+        <button type="button" class="btn btn-gold btn-sm" id="btn-proj-music">🎵 Villancico</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-proj-prev">◀</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-proj-pause">⏸ Pausar</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-proj-next">▶</button>
+        <button type="button" class="btn btn-crimson btn-sm" id="btn-proj-close">✕ Salir</button>
+      </div>
+    </div>
+
+    <div class="projector-stage">
+      <div class="projector-photo-card" id="proj-photo-card">
+        <img id="proj-img" alt="Foto proyectada" />
+        <div class="proj-caption-bar">
+          <span id="proj-cycle-badge" class="cycle-pill-lg"></span>
+          <p id="proj-caption-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Villancico oficial del colegio -->
+  <audio id="school-carol-audio" src="./audio/villancico.mp3" preload="metadata" loop></audio>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Confeti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
